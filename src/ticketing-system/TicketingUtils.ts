@@ -1,101 +1,80 @@
 export type Priority = "low" | "medium" | "high" | "urgent";
-
 export type Status = "open" | "in-progress" | "resolved" | "closed";
-
-export type TicketType = "bug" | "feature" | "task";
-
+export type TicketType = "bug" | "feature" | "task" | "improvement";
 export type TicketSeverity = "minor" | "major" | "critical";
 
-export type TicketComment = {
-  id: string;
-  author: string;
-  message: string;
-  createdAt: number;
-};
-
-export type TicketActivitType =
-| "ticket-created"
-| "title-changed"
-| "description-changed"
-| "assignee-changed"
-| "status-changed"
-| "reporter-changed"
-| "priority-changed"
-| "severity-changed"
-| "type-changed"
-| "commented"
-| "deleted"
-| "duedate-changed"
-| "restored"
-| "subtask-added"
-| "subtask-toggled"
-| "subtask-deleted"
-
-export type SubTask = {
+export interface SubTask {
   id: string;
   text: string;
   completed: boolean;
 }
 
-export type TicketActivity = {
+export interface Comment {
   id: string;
-  type: TicketActivitType;
+  author: string;
   message: string;
   createdAt: number;
 }
 
-export type TicketAttachment = {
+export interface ActivityItem {
   id: string;
-  name: string;
-  url: string;
-  size: number;
   type: string;
-  uploadedAt: number;
+  message: string;
+  createdAt: number;
 }
 
-export type Ticket = {
+export interface Ticket {
   id: string;
   ticketCode: string;
   title: string;
   description: string;
-
   assignee: string;
   reporter: string;
-
   priority: Priority;
   status: Status;
   ticketType: TicketType;
   ticketSeverity: TicketSeverity;
-
   createdAt: number;
   updatedAt: number | null;
   resolvedAt: number | null;
-
+  dueDate: string | null;
   tags: string[];
-  dueDate: number | null;
+  subTasks: SubTask[];
+  comments: Comment[];
+  activity: ActivityItem[];
+}
 
-  comments?: TicketComment[];
-  activity?: TicketActivity[];
+export interface TicketForm {
+  title: string;
+  description: string;
+  assignee: string;
+  reporter: string;
+  priority: Priority;
+  status: Status;
+  ticketType: TicketType;
+  ticketSeverity: TicketSeverity;
+  dueDate: string | null;
+  tags: string[];
+}
 
-  subTasks?: SubTask[];
+export interface TicketValidateForm {
+  title: string;
+  assignee: string;
+  reporter: string;
+}
 
-  ticketAttachment?: TicketAttachment[]
-};
-
-export type Filter = {
+export interface Filter {
   search: string;
   priority: Priority | "all";
   status: Status | "all";
   ticketSeverity: TicketSeverity | "all";
-  ticketType: TicketType | "all"
-
+  ticketType: TicketType | "all";
   assignee: string;
   reporter: string;
+  tag: string;
   overdueOnly: boolean;
   dueSoonOnly: boolean;
-  tag: string
- 
-};
+}
 
 export type Sort =
   | "createdAt-asc"
@@ -105,32 +84,16 @@ export type Sort =
   | "resolvedAt-asc"
   | "resolvedAt-desc";
 
-export type TicketForm = {
-  title: string;
-  description: string;
-  assignee: string;
-  reporter: string;
-  priority: Priority;
-  status: Status;
-  ticketType: TicketType;
-  ticketSeverity: TicketSeverity;
-  dueDate: number | null;
-  tags: string[];
-};
+export interface Toasts {
+  id: string;
+  message: string;
+  type: "success" | "error";
+}
 
-export type deletedTicketHistory = {
+export interface deletedTicketHistory {
   deletedAt: number;
-  ticket: Ticket
-};
-
-export type TicketValidateForm = {
-  title: string;
-  assignee: string;
-  reporter: string;
-};
-
-
-
+  ticket: Ticket;
+}
 
 export type TicketAction =
   | { type: "OPEN_ADD_MODAL" }
@@ -153,13 +116,12 @@ export type TicketAction =
   | { type: "REQUEST_CLEAR_DELETE_HISTORY" }
   | { type: "CANCEL_CLEAR_DELETE_HISTORY" }
   | { type: "CONFIRM_DELETE_HISTORY" }
-  | { type: "OPEN_TICKET_DETAILS"; payload: { id: string } } 
+  | { type: "OPEN_TICKET_DETAILS"; payload: { id: string } }
   | { type: "CLOSE_TICKET_DETAILS" };
 
-export type Toasts = {
+export interface ChatMessage {
   id: string;
-  message: string;
-  type: "success" | "error" | "info"
+  role: "user" | "bot";
+  text: string;
+  createdAt: number;
 }
-
-

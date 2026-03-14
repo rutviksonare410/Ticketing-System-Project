@@ -1,0 +1,34 @@
+[
+  {
+    "patterns": ["hello", "hi", "hey"],
+    "responses": ["Hello! How can I help you with the ticketing system today?", "Hi there! What can I assist you with?"]
+  },
+  {
+    "patterns": ["how to create ticket", "create ticket", "new ticket"],
+    "responses": ["To create a new ticket, click the 'Create Ticket' button in the dashboard. Fill in the required fields like title, description, priority, and type."]
+  },
+  {
+    "patterns": ["how to edit ticket", "edit ticket", "update ticket"],
+    "responses": ["To edit a ticket, click on the ticket in the list to open its details, then click the 'Edit Ticket' button."]
+  },
+  {
+    "patterns": ["status", "ticket status"],
+    "responses": ["Tickets can have statuses like Open, In Progress, Resolved, or Closed. You can filter tickets by status in the dashboard."]
+  },
+  {
+    "patterns": ["priority", "urgent", "high priority"],
+    "responses": ["Ticket priorities include Low, Medium, High, and Urgent. Set the appropriate priority when creating or editing tickets."]
+  },
+  {
+    "patterns": ["help", "support", "assist"],
+    "responses": ["I'm here to help! You can ask me about creating tickets, editing them, statuses, priorities, or any other features of the ticketing system."]
+  },
+  {
+    "patterns": ["bye", "goodbye", "thanks"],
+    "responses": ["You're welcome! If you have more questions, feel free to ask. Goodbye!", "Happy to help! Have a great day."]
+  },
+  {
+    "patterns": ["default"],
+    "responses": ["I'm not sure about that. Can you rephrase your question? I'm here to help with the ticketing system."]
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "responses": [
+    {
+      "keywords": ["hello", "hi"],
+      "answer": "Hello 👋 I am your Ticket Assistant. Ask me about tickets, bugs, overdue tasks, or summaries."
+    },
+    {
+      "keywords": ["summary", "overview"],
+      "answer": "You can ask me for a ticket summary, overdue tickets, urgent tickets, or bug tickets."
+    },
+    {
+      "keywords": ["create ticket"],
+      "answer": "To create a ticket, click the **Create Ticket** button at the top."
+    },
+    {
+      "keywords": ["delete ticket"],
+      "answer": "Open the ticket and press the **Delete** button."
+    },
+    {
+      "keywords": ["filter"],
+      "answer": "You can filter tickets using the filter panel on the left side."
+    }
+  ]
+}
